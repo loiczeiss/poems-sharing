@@ -1,16 +1,15 @@
 import Link from "next/link";
 import { Button } from "./ui/button";
-import { createClient } from "@/lib/supabase/client";
+
 import { LogoutButton } from "./logout-button";
+import {User} from "@supabase/auth-js";
 
-export function AuthButton() {
-  const supabase = createClient()
 
-  // You can also use getUser() which will be slower.
-  const { data } =  supabase.auth.getClaims();
-
-  const user = data?.claims;
-
+interface AuthButtonProps {
+    user: User | null
+}
+export function AuthButton(props: AuthButtonProps) {
+const {user}= props
   return user ? (
     <div className="flex items-center gap-4">
       Hey, {user.email}!

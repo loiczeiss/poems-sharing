@@ -9,10 +9,16 @@ import {AuthButton} from "@/components/auth-button";
 import {Suspense} from "react";
 import {LanguageSelector} from "@/components/language-selector";
 import {ThemeSwitcher} from "@/components/theme-switcher";
+import {User} from "@supabase/auth-js";
 
-export function Main() {
+
+interface MainProps{
+    user: User | null
+}
+export function Main(props: MainProps) {
+    const {user}= props
     const locale = useCurrentLocale()
-    const {t} = useTranslation();
+    const {t} = useTranslation("home");
     const changeLocale = useLocaleChange();
     const handleLanguageChange = (newLanguage: string) => {
         changeLocale(newLanguage);
@@ -23,13 +29,13 @@ export function Main() {
                 <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
                     <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
                         <div className="flex gap-5 items-center justify-between font-semibold">
-                            <h1>Poems sharing</h1>
+                            <h1>{t("title")}</h1>
                         </div>
                         <div className={"flex justify-between gap-4"}> {!hasEnvVars ? (
                             <EnvVarWarning/>
                         ) : (
                             <Suspense>
-                                <AuthButton/>
+                                <AuthButton user={user}/>
                             </Suspense>
                         )}
                             <LanguageSelector handleLanguageChange={handleLanguageChange} currentLocale={locale}/>

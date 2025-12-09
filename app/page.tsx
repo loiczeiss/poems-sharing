@@ -1,6 +1,5 @@
+import {redirect} from "next/navigation";
 
-import {Main} from "@/app/main";
-
-export default function Home() {
-    return(<Main/>)
+export default async function Home(){
+ redirect('/en')
 }

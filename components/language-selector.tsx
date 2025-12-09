@@ -1,3 +1,5 @@
+"use client";
+
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '@/components/ui/select';
 import { Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +11,7 @@ interface LanguageSelectorProps {
 
 export function LanguageSelector(props: LanguageSelectorProps) {
     const { handleLanguageChange, currentLocale } = props;
-    const { t } = useTranslation();
+    const { t } = useTranslation('common');
 
     return (
         <div className="text-ghost-white flex items-center space-x-2">
