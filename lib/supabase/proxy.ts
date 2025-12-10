@@ -45,14 +45,16 @@ export async function updateSession(request: NextRequest) {
 
   // IMPORTANT: If you remove getClaims() and you use server-side rendering
   // with the Supabase client, your users may be randomly logged out.
-  const { data } = await supabase.auth.getClaims();
-  const user = data?.claims;
+  const { data } = await supabase.auth.getUser();
+  const user = data.user
+    console.log(user)
 
     const pathname = request.nextUrl.pathname;
     const isAuthPath = pathname.startsWith('/auth') || pathname.startsWith('/login');
     const isLocaleRoot = /^\/(en|fr|nl)(?:\/?$|\/$)/.test(pathname); // "/en", "/fr", "/nl"
 
     if (pathname !== '/' && !user && !isAuthPath && !isLocaleRoot) {
+        console.log("here")
         const url = request.nextUrl.clone();
         url.pathname = '/auth/login';
         return NextResponse.redirect(url);
